@@ -4,9 +4,10 @@
 // rate-limited, down, or errors out, the next one in the list is tried.
 
 const MODEL_CHAIN = [
+  'nvidia/nemotron-3-ultra-550b-a55b:free',
+  'z-ai/glm-5.3:free',
   'google/gemma-4-31b-it:free',
-  'poolside/laguna-xs-2.1:free',
-  'nvidia/nemotron-3-nano-30b-a3b:free'
+  'openrouter/free'
 ];
 
 const OPENROUTER_URL = 'https://openrouter.ai/api/v1/chat/completions';

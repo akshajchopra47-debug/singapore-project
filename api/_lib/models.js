@@ -10,23 +10,23 @@ const MODELS = {
   'gemini-3': {
     label: 'Gemini 3',
     provider: 'gemini',
-    model: 'gemini-3-pro-preview',
+    model: 'gemini-3.1-pro-preview',
     logo: '/img/logo-gemini.png'
   },
   'nemotron-3': {
-    label: 'Nemotron 3 Embed 1B',
+    label: 'Nemotron 3 Ultra',
     provider: 'openrouter',
-    model: 'nvidia/nemotron-3-nano-30b-a3b:free',
+    model: 'nvidia/nemotron-3-ultra-550b-a55b:free',
     logo: '/img/logo-nvidia.png'
   },
   'laguna-xs': {
-    label: 'Laguna XS',
+    label: 'Free Router',
     provider: 'openrouter',
-    model: 'poolside/laguna-xs-2.1:free',
+    model: 'openrouter/free',
     logo: '/img/logo-poolside.png'
   },
   'gemma-31b': {
-    label: 'Gemma 3 31B',
+    label: 'Gemma 4 31B',
     provider: 'openrouter',
     model: 'google/gemma-4-31b-it:free',
     logo: '/img/logo-openrouter.png'
