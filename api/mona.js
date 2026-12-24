@@ -6,8 +6,9 @@
 // Uses the existing Vercel environment keys only:
 //   GEMINI_API_KEY      (modelKey 'gemini-3')
 //   OPENROUTER_API_KEY  (modelKeys 'nemotron-3' | 'laguna-xs' | 'gemma-31b')
-// 'auto' (default) tries Gemini first, then falls back to the OpenRouter
-// free-model chain. Requires a logged-in user (same JWT as /api/auth),
+// 'auto' (default) runs on OpenRouter (owner decision 2026-12-24, while
+// Gemini quota is exhausted). Selecting Gemini explicitly still tries
+// Gemini first and falls back to OpenRouter if it fails. Requires a logged-in user (same JWT as /api/auth),
 // so the owner's API quota is not open to anonymous visitors.
 
 const { callAI, setCors } = require('./_lib/openrouter');
@@ -72,11 +73,15 @@ module.exports = async function handler(req, res) {
     const key = String(modelKey || 'auto');
     let result;
     if (key === 'auto') {
+      // OpenRouter-first: Nemotron 3 Ultra, then GLM 5.3, Gemma 4 31B,
+      // openrouter/free (chain defined in _lib/openrouter.js).
+      result = await callAI(orMessages, { modelKey: 'nemotron-3', temperature: 0.5, maxTokens: 1600 });
+    } else if (key === 'gemini-3') {
       try {
         result = await callAI(orMessages, { modelKey: 'gemini-3', temperature: 0.5, maxTokens: 1600 });
       } catch (e) {
         console.error('mona: gemini failed, falling back to openrouter chain:', e.message);
-        result = await callAI(orMessages, { modelKey: 'laguna-xs', temperature: 0.5, maxTokens: 1600 });
+        result = await callAI(orMessages, { modelKey: 'nemotron-3', temperature: 0.5, maxTokens: 1600 });
       }
     } else {
       result = await callAI(orMessages, { modelKey: key, temperature: 0.5, maxTokens: 1600 });
